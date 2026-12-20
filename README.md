@@ -1,0 +1,28 @@
+# Mistri
+
+Mistri is an Android app that watches a machine's health using the phone's vibration sensor. Put the phone on the machine (motor, pump, fan) and it listens for changes in vibration.
+
+## Features
+
+- **Live watch:** learns the machine's normal vibration, then flags imbalance, misalignment and looseness.
+- **Owner SMS alerts:** save the owner's phone number and the app texts them when a problem lasts more than 10 seconds (at most one SMS every 30 minutes), plus a low-battery warning.
+- **Nearby mechanics:** when there's an issue, shows workshops near you that fit the fault (motor/pump rewinding, electrical, welding/fabrication, general). Works offline from a built-in list of about 5,000 Indian workshops, with call and directions buttons.
+- **History** of alerts, and 8 languages: English, Hindi, Telugu, Tamil, Bengali, Marathi, Kannada, Malayalam.
+
+## Install
+
+Download the APK from [Releases](../../releases) and open it on an Android 10+ phone (allow "install unknown apps"). The app sends SMS, so it's sideload only.
+
+## Build
+
+```bash
+./gradlew assembleRelease
+```
+
+Needs JDK 17 and the Android SDK (set `sdk.dir` in `local.properties`). The APK is written to `app/build/outputs/apk/release/`.
+
+## Mechanic data
+
+`app/src/main/assets/data/mechanics.tsv` is built from OpenStreetMap by the scripts in `dataset/`: the `fetch*.sh` scripts download India in tiles from Overpass servers into `dataset/tiles/`, then `python3 build.py OUT` filters and categorises them.
+
+Map data © OpenStreetMap contributors, available under the Open Database License (ODbL).
