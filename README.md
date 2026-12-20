@@ -1,5 +1,7 @@
 # Mistri
 
+**[⬇ Download the app](https://rithvik145.github.io/mistri-app/)** (Android 7+, 1.7 MB)
+
 Mistri is an Android app that watches a machine's health using the phone's vibration sensor. Put the phone on the machine (motor, pump, fan) and it listens for changes in vibration.
 
 ## Features
@@ -11,7 +13,7 @@ Mistri is an Android app that watches a machine's health using the phone's vibra
 
 ## Install
 
-Download the APK from [Releases](../../releases/latest) and open it on an Android 7+ phone (allow "install unknown apps"; if Play Protect warns, tap More details → Install anyway; on new Samsung phones turn off Security → Auto Blocker first). The app sends SMS, so it is sideload only.
+Open **https://rithvik145.github.io/mistri-app/** on your phone (the download starts by itself), or get the APK from [Releases](../../releases/latest), and open it on an Android 7+ phone (allow "install unknown apps"; if Play Protect warns, tap More details → Install anyway; on new Samsung phones turn off Security → Auto Blocker first). The app sends SMS, so it is sideload only.
 
 ## Build
 

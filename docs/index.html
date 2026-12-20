@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Mistri</title>
+<meta name="description" content="Mistri watches your machine's health using your phone's vibration sensor. Download the Android app.">
+<meta property="og:title" content="Download Mistri">
+<meta property="og:description" content="Watch your machine's health with your phone. Free Android app, 1.7 MB.">
+<style>
+  :root { --bg:#FAF7F2; --soft:#F3EEE6; --line:#E5DFD5; --ink:#1F2937; --muted:#6B7280; --yellow:#F5B700; --deep:#D99E00; --green:#16A34A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:32px 20px 48px; }
+  .logo { width:72px; height:72px; border-radius:20px; background:var(--yellow); display:grid; place-items:center; font-size:38px; font-weight:800; color:var(--ink); }
+  h1 { font-size:32px; line-height:1.15; margin:20px 0 6px; letter-spacing:-.02em; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:18px; border-radius:16px; background:var(--yellow); color:var(--ink); font-weight:700; font-size:18px; text-decoration:none; box-shadow:0 2px 0 var(--deep); }
+  .btn:active { transform:translateY(1px); box-shadow:none; }
+  .status { margin:12px 0 0; font-size:14px; color:var(--muted); text-align:center; min-height:1.5em; }
+  .status.ok { color:var(--green); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 6px; margin-top:24px; }
+  .card h2 { font-size:17px; margin:0 0 10px; }
+  ol { margin:0; padding-left:20px; }
+  li { margin:0 0 12px; }
+  b { font-weight:650; }
+  .note { font-size:14px; color:var(--muted); }
+  footer { margin-top:28px; font-size:13px; color:var(--muted); text-align:center; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">M</div>
+  <h1>Mistri</h1>
+  <p class="lead">Put your phone on a motor or pump and Mistri watches its health. It texts the owner if something goes wrong and finds mechanics nearby.</p>
+
+  <a class="btn" id="dl" href="https://github.com/rithvik145/mistri-app/releases/latest/download/Mistri.apk" download>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    Download Mistri (1.7 MB)
+  </a>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <div class="card">
+    <h2>How to install</h2>
+    <ol>
+      <li>When your phone asks, tap <b>Download</b> (or <b>Download anyway</b>).</li>
+      <li>Open the downloaded <b>Mistri.apk</b>.</li>
+      <li>If asked, allow <b>Install unknown apps</b> for your browser, then go back and tap <b>Install</b>.</li>
+      <li>If Play Protect warns, tap <b>More details → Install anyway</b>.</li>
+    </ol>
+    <p class="note">Android 7 or newer. On new Samsung phones, first turn off <b>Settings → Security → Auto Blocker</b>. If you had an older Mistri (4.4 or 4.5), uninstall it first.</p>
+  </div>
+
+  <footer>
+    <a href="https://github.com/rithvik145/mistri-app">Source code on GitHub</a> · Map data © OpenStreetMap contributors
+  </footer>
+</main>
+<script>
+  // Start the download as soon as the page opens; the phone still asks the user to confirm.
+  var link = document.getElementById('dl'), status = document.getElementById('status');
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  if (isAndroid) {
+    status.textContent = 'Starting download…';
+    setTimeout(function () {
+      window.location.href = link.href;
+      status.textContent = 'Download started. Not seeing it? Tap the button above.';
+      status.className = 'status ok';
+    }, 800);
+  } else {
+    status.textContent = 'Mistri is an Android app. Open this page on your Android phone.';
+  }
+</script>
+</body>
+</html>
