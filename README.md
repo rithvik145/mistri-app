@@ -11,7 +11,7 @@ Mistri is an Android app that watches a machine's health using the phone's vibra
 
 ## Install
 
-Download the APK from [Releases](../../releases) and open it on an Android 10+ phone (allow "install unknown apps"). The app sends SMS, so it's sideload only.
+Download the APK from [Releases](../../releases/latest) and open it on an Android 7+ phone (allow "install unknown apps"; if Play Protect warns, tap More details → Install anyway; on new Samsung phones turn off Security → Auto Blocker first). The app sends SMS, so it is sideload only.
 
 ## Build
 
