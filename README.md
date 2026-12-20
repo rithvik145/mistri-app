@@ -21,6 +21,11 @@ Download the APK from [Releases](../../releases/latest) and open it on an Androi
 
 Needs JDK 17 and the Android SDK (set `sdk.dir` in `local.properties`). The APK is written to `app/build/outputs/apk/release/`.
 
+## Contributors
+
+- [@rithvik145](https://github.com/rithvik145)
+- [@MozhiMukundhan](https://github.com/MozhiMukundhan)
+
 ## Mechanic data
 
 `app/src/main/assets/data/mechanics.tsv` is built from OpenStreetMap by the scripts in `dataset/`: the `fetch*.sh` scripts download India in tiles from Overpass servers into `dataset/tiles/`, then `python3 build.py OUT` filters and categorises them.
