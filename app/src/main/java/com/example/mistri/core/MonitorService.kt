@@ -67,6 +67,7 @@ class MonitorService : Service() {
         }
 
         private fun createChannels(c: Context) {
+            if (Build.VERSION.SDK_INT < 26) return
             val nm = c.getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(NotificationChannel(CH_WATCH, "Watching", NotificationManager.IMPORTANCE_LOW))
             nm.createNotificationChannel(NotificationChannel(CH_ALERT, "Alerts", NotificationManager.IMPORTANCE_HIGH))
@@ -91,6 +92,7 @@ class MonitorService : Service() {
                 .addAction(0, t(lang, S.STOP_WATCHING), stop).build()
         }
 
+        @android.annotation.SuppressLint("MissingPermission") // wrapped in runCatching; notifications are optional
         private fun notifyEvent(c: Context, event: Event, fault: Fault?) {
             if (event != Event.ALERT && event != Event.MOVED) return
             val lang = Settings.lang

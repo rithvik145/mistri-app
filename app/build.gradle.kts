@@ -8,18 +8,30 @@ android {
     compileSdk = 35
     defaultConfig {
         applicationId = "com.mistri.app"
-        minSdk = 29
+        minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "4.5"
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        versionCode = 10
+        versionName = "4.6"
+    }
+    val store = providers.gradleProperty("MISTRI_STORE").orNull
+    signingConfigs {
+        if (store != null) create("mistri") {
+            storeFile = file(store)
+            storePassword = providers.gradleProperty("MISTRI_STORE_PASSWORD").get()
+            keyAlias = providers.gradleProperty("MISTRI_KEY_ALIAS").get()
+            keyPassword = providers.gradleProperty("MISTRI_KEY_PASSWORD").get()
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            signingConfig = signingConfigs.getByName("debug")
+            // Your own key when MISTRI_STORE is set in ~/.gradle/gradle.properties, else the debug key.
+            signingConfig = signingConfigs.findByName("mistri") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
