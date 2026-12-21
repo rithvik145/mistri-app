@@ -10,8 +10,8 @@ android {
         applicationId = "com.mistri.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10
-        versionName = "4.6"
+        versionCode = 11
+        versionName = "4.7"
     }
     val store = providers.gradleProperty("MISTRI_STORE").orNull
     signingConfigs {
@@ -56,5 +56,5 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    testImplementation("junit:junit:4.13.2")
 }
-

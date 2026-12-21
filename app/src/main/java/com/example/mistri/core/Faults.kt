@@ -33,8 +33,10 @@ fun classify(healthy: Analysis, live: Analysis, change: Float, runningHz: Float?
     val nyquist = live.hzPerBin * live.spectrum.size
     val fundamental = when {
         runningHz != null && runningHz >= 3f && runningHz < nyquist -> runningHz
-        healthy.peakHz >= 3f &&
-            abs(live.peakHz - 2f * healthy.peakHz) <= max(live.hzPerBin * 1.5f, healthy.peakHz * 0.08f) -> healthy.peakHz
+        // the strongest vibration moved to 2x or 3x the healthy speed: the machine still runs at the healthy speed
+        healthy.peakHz >= 3f && (2..3).any { k ->
+            abs(live.peakHz - k * healthy.peakHz) <= max(live.hzPerBin * 1.5f, healthy.peakHz * 0.08f)
+        } -> healthy.peakHz
         else -> live.peakHz
     }
     if (fundamental < 3f) return null
